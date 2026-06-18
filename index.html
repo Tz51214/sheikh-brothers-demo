@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheikh Brothers — Hardware, Sanitary &amp; Electric | Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#e8740c;        /* hardware orange */
+    --primary-dark:#c8610a;
+    --accent:#1f72b8;         /* electric blue accent */
+    --dark:#252a31;           /* nav + footer slate */
+    --darker:#1b1f25;
+    --ink:#2b2f36;
+    --muted:#7a7f87;
+    --line:#e6e8ec;
+    --bg:#f4f5f7;
+    --white:#fff;
+    --star:#ffb400;
+    --green:#3ca948;
+    --display:'Poppins',sans-serif;
+    --body:'Open Sans',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+  img{max-width:100%}
+
+  .topbar{background:var(--darker);color:#cfd3da;font-size:12.5px}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:38px}
+  .topbar a{color:#cfd3da;transition:color .2s}
+  .topbar a:hover{color:var(--white)}
+  .topbar .left span{margin-right:20px}
+  .topbar .left .ico{color:var(--primary);margin-right:6px}
+  .topbar .right{display:flex;gap:18px;align-items:center}
+  .topbar .right .sep{opacity:.3}
+
+  header.main{background:var(--white);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;gap:30px;padding:20px 0}
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .brand .mark{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 16px rgba(232,116,12,.35)}
+  .brand .txt b{font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink);display:block;line-height:1.05;letter-spacing:-.3px}
+  .brand .txt span{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .search{flex:1;display:flex;border:2px solid var(--primary);border-radius:6px;overflow:hidden;max-width:620px}
+  .search select{border:none;background:#f7f8fa;padding:0 14px;font-family:var(--body);font-size:13px;color:var(--ink);border-right:1px solid var(--line);outline:none;cursor:pointer}
+  .search input{flex:1;border:none;padding:13px 16px;font-size:14px;outline:none}
+  .search button{background:var(--primary);color:#fff;border:none;padding:0 22px;font-size:17px;cursor:pointer;transition:background .2s}
+  .search button:hover{background:var(--primary-dark)}
+  .h-actions{display:flex;align-items:center;gap:24px;flex-shrink:0}
+  .h-act{display:flex;align-items:center;gap:9px;cursor:pointer}
+  .h-act .ic{font-size:24px;color:var(--primary);position:relative}
+  .h-act .ic .count{position:absolute;top:-8px;right:-10px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
+  .h-act .lbl small{display:block;font-size:11px;color:var(--muted)}
+  .h-act .lbl b{font-size:13.5px;font-family:var(--display);font-weight:600;color:var(--ink)}
+
+  nav.cats{background:var(--dark)}
+  .nav-inner{display:flex;align-items:stretch}
+  .all-cats{background:var(--primary);color:#fff;display:flex;align-items:center;gap:12px;padding:0 26px;font-family:var(--display);font-weight:600;font-size:14.5px;width:270px;flex-shrink:0;cursor:pointer}
+  .all-cats .bars{font-size:17px}
+  .nav-menu{display:flex;align-items:center}
+  .nav-menu a{color:#e7e9ed;font-family:var(--display);font-weight:500;font-size:14px;padding:0 16px;height:50px;display:flex;align-items:center;transition:color .2s,background .2s}
+  .nav-menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-menu a.hot{color:var(--primary)}
+  .nav-spacer{margin-left:auto;display:flex;align-items:center;color:#aeb3bb;font-size:13px;padding-right:6px}
+  .nav-spacer .ph{color:var(--primary);font-family:var(--display);font-weight:600;margin-left:6px}
+
+  .hero-row{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:20px 0}
+  .vcats{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .vcats .vc{display:flex;align-items:center;gap:13px;padding:11px 18px;border-bottom:1px solid #f0f1f4;font-size:13.5px;color:var(--ink);transition:background .15s,color .15s;cursor:pointer}
+  .vcats .vc:last-child{border-bottom:none}
+  .vcats .vc:hover{background:#fff7f0;color:var(--primary)}
+  .vcats .vc .e{font-size:18px;width:24px;text-align:center}
+  .vcats .vc .ar{margin-left:auto;color:#c2c6cd;font-size:12px}
+  .slider{border-radius:8px;overflow:hidden;position:relative;background:linear-gradient(120deg,#e8740c,#8a4205);min-height:402px;display:flex;align-items:center;padding:50px;color:#fff}
+  .slider::after{content:"🔧";position:absolute;right:60px;top:50%;transform:translateY(-50%) rotate(-20deg);font-size:210px;opacity:.16}
+  .slider .s-tag{display:inline-block;background:#fff;color:var(--primary);font-size:12px;font-weight:700;padding:6px 14px;border-radius:4px;margin-bottom:18px;font-family:var(--display);letter-spacing:.5px}
+  .slider h1{font-family:var(--display);font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-1px;margin-bottom:14px;max-width:560px;position:relative}
+  .slider p{font-size:17px;opacity:.94;margin-bottom:26px;max-width:440px;position:relative}
+  .slider .s-price{font-family:var(--display);margin-bottom:24px;position:relative}
+  .slider .s-price small{display:block;font-size:13px;opacity:.85;font-family:var(--body)}
+  .slider .s-price b{font-size:30px;font-weight:800}
+  .btn-shop{display:inline-block;background:#fff;color:var(--primary);font-family:var(--display);font-weight:700;font-size:15px;padding:14px 30px;border-radius:5px;position:relative;transition:transform .2s,box-shadow .2s}
+  .btn-shop:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.2)}
+
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:8px}
+  .svc{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;align-items:center;gap:14px}
+  .svc .si{font-size:30px;color:var(--primary)}
+  .svc b{font-family:var(--display);font-size:14.5px;display:block;color:var(--ink)}
+  .svc span{font-size:12.5px;color:var(--muted)}
+
+  .sec{padding:38px 0}
+  .sec-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .sec-title h2{font-family:var(--display);font-weight:700;font-size:24px;color:var(--ink);letter-spacing:-.4px;position:relative;padding-left:16px}
+  .sec-title h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:var(--primary)}
+  .sec-title .tabs{display:flex;gap:8px}
+  .sec-title .tabs button{border:1px solid var(--line);background:var(--white);color:var(--muted);font-family:var(--display);font-weight:500;font-size:13px;padding:8px 16px;border-radius:5px;cursor:pointer;transition:all .2s}
+  .sec-title .tabs button.on,.sec-title .tabs button:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .ci-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .ci{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:22px 10px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+  .ci:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.08);border-color:var(--primary)}
+  .ci .e{font-size:38px;display:block;margin-bottom:12px}
+  .ci b{font-family:var(--display);font-size:13px;font-weight:600;display:block;color:var(--ink)}
+  .ci span{font-size:11.5px;color:var(--muted)}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:box-shadow .2s,border-color .2s;position:relative}
+  .card:hover{box-shadow:0 14px 30px rgba(0,0,0,.1);border-color:#d4d7dc}
+  .card .badge{position:absolute;top:12px;left:12px;z-index:3;background:var(--primary);color:#fff;font-family:var(--display);font-size:11px;font-weight:700;padding:4px 9px;border-radius:4px}
+  .card .badge.new{background:var(--green)}
+  .card .wish{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--muted);opacity:0;transform:translateX(8px);transition:all .25s}
+  .card:hover .wish{opacity:1;transform:none}
+  .card .ph{height:200px;display:grid;place-items:center;font-size:80px;background:#fafbfc;border-bottom:1px solid #f0f1f4}
+  .card .info{padding:16px}
+  .card .info .cat{font-size:11px;color:var(--primary);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .card .info h3{font-family:var(--display);font-weight:600;font-size:14.5px;color:var(--ink);margin:6px 0 8px;line-height:1.35;min-height:38px}
+  .card .stars{color:var(--star);font-size:12px;margin-bottom:10px}
+  .card .stars span{color:var(--muted);margin-left:5px}
+  .card .price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+  .card .price b{font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink)}
+  .card .price s{font-size:13px;color:var(--muted)}
+  .card .addcart{display:block;width:100%;background:var(--dark);color:#fff;text-align:center;padding:11px;border-radius:5px;font-family:var(--display);font-weight:600;font-size:13px;border:none;cursor:pointer;transition:background .2s}
+  .card .addcart:hover{background:var(--primary)}
+
+  .deal{background:linear-gradient(120deg,#252a31,#14171c);border-radius:10px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;color:#fff;position:relative;overflow:hidden}
+  .deal::before{content:"🚿";position:absolute;font-size:190px;opacity:.06;right:30px;top:50%;transform:translateY(-50%)}
+  .deal .d-left .dt{display:inline-block;background:var(--primary);font-family:var(--display);font-weight:700;font-size:12px;padding:6px 14px;border-radius:4px;margin-bottom:16px;letter-spacing:.5px}
+  .deal h2{font-family:var(--display);font-weight:800;font-size:32px;line-height:1.1;margin-bottom:12px}
+  .deal p{opacity:.8;font-size:15px;margin-bottom:22px;max-width:360px}
+  .countdown{display:flex;gap:12px;margin-bottom:24px}
+  .cd{background:rgba(255,255,255,.1);border-radius:8px;padding:14px 0;width:68px;text-align:center}
+  .cd b{font-family:var(--display);font-size:26px;font-weight:800;display:block;line-height:1}
+  .cd span{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px}
+  .deal .d-card{background:#fff;color:var(--ink);border-radius:8px;padding:24px;position:relative;z-index:2}
+  .deal .d-card .ph{height:170px;display:grid;place-items:center;font-size:88px}
+  .deal .d-card h3{font-family:var(--display);font-weight:700;font-size:18px;margin-bottom:6px}
+  .deal .d-card .stars{color:var(--star);font-size:13px;margin-bottom:10px}
+  .deal .d-card .price{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .deal .d-card .price b{font-family:var(--display);font-size:24px;font-weight:800;color:var(--primary)}
+  .deal .d-card .price s{color:var(--muted)}
+  .deal .d-card .bar{height:7px;background:#eef0f3;border-radius:4px;overflow:hidden;margin:6px 0 8px}
+  .deal .d-card .bar i{display:block;height:100%;width:72%;background:var(--primary)}
+  .deal .d-card small{color:var(--muted);font-size:12px}
+
+  .promos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .promo{border-radius:10px;padding:30px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .promo:nth-child(1){background:linear-gradient(120deg,#e8740c,#a85408)}
+  .promo:nth-child(2){background:linear-gradient(120deg,#1f72b8,#13507f)}
+  .promo:nth-child(3){background:linear-gradient(120deg,#2b3138,#171b21)}
+  .promo .e{position:absolute;right:18px;bottom:-10px;font-size:96px;opacity:.18}
+  .promo small{font-size:12.5px;opacity:.9;font-weight:600;letter-spacing:.5px}
+  .promo h3{font-family:var(--display);font-weight:800;font-size:22px;margin:6px 0 12px;line-height:1.1}
+  .promo a{display:inline-block;color:#fff;font-family:var(--display);font-weight:600;font-size:13px;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;width:fit-content}
+
+  .trust{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+  .trust .score{text-align:center;padding-right:36px;border-right:1px solid var(--line)}
+  .trust .score b{font-family:var(--display);font-size:54px;font-weight:800;color:var(--ink);line-height:1}
+  .trust .score .st{color:var(--star);font-size:18px;margin:6px 0}
+  .trust .score span{font-size:13px;color:var(--muted)}
+  .trust .score .gg{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .rev-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .rev{background:#fafbfc;border:1px solid #f0f1f4;border-radius:8px;padding:18px}
+  .rev .top{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+  .rev .av{width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700}
+  .rev .top b{font-family:var(--display);font-size:14px;display:block}
+  .rev .top .st{color:var(--star);font-size:11px}
+  .rev p{font-size:13px;color:#555;line-height:1.55}
+
+  .brand-strip{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:20px}
+  .brand-strip span{font-family:var(--display);font-weight:700;font-size:20px;color:#c9cdd3;transition:color .2s;cursor:pointer}
+  .brand-strip span:hover{color:var(--primary)}
+
+  .news{background:linear-gradient(120deg,var(--primary),var(--primary-dark));border-radius:10px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:30px;color:#fff;flex-wrap:wrap}
+  .news h3{font-family:var(--display);font-weight:800;font-size:25px;margin-bottom:6px}
+  .news p{opacity:.92;font-size:14.5px}
+  .news .form{display:flex;gap:10px;flex:1;max-width:460px;min-width:280px}
+  .news input{flex:1;border:none;border-radius:6px;padding:14px 18px;font-size:14px;outline:none}
+  .news button{background:var(--dark);color:#fff;border:none;border-radius:6px;padding:0 26px;font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s}
+  .news button:hover{background:var(--darker)}
+
+  footer{background:var(--dark);color:#aeb3bb;margin-top:44px}
+  .foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:36px;padding:50px 0 40px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot-brand .brand .mark{box-shadow:none}
+  .foot-brand .brand .txt b{color:#fff}
+  .foot-brand p{margin-top:16px;font-size:13.5px;line-height:1.7;max-width:300px}
+  .foot-contact{margin-top:18px;font-size:13.5px;line-height:1.9}
+  .foot-contact .ic{color:var(--primary);margin-right:9px}
+  .foot-col h5{color:#fff;font-family:var(--display);font-weight:600;font-size:15px;margin-bottom:18px}
+  .foot-col a{display:block;font-size:13.5px;margin-bottom:11px;transition:color .2s}
+  .foot-col a:hover{color:var(--primary)}
+  .pay{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .pay span{background:rgba(255,255,255,.08);border-radius:5px;padding:7px 11px;font-size:12px;font-weight:600;color:#cfd3da}
+  .foot-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:13px;flex-wrap:wrap;gap:10px}
+  .foot-bottom .made{color:#fff}
+  .foot-bottom .made b{background:linear-gradient(135deg,#ffb86b,#1f72b8);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--display)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:1024px){
+    .hero-row{grid-template-columns:1fr}.vcats{display:none}
+    .ci-grid{grid-template-columns:repeat(4,1fr)}.prod-grid{grid-template-columns:repeat(3,1fr)}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:860px){
+    .topbar,.nav-menu,.nav-spacer{display:none}
+    .header-inner{flex-wrap:wrap;gap:16px}
+    .search{order:3;max-width:100%;flex-basis:100%}.all-cats{width:100%}
+    .services{grid-template-columns:repeat(2,1fr)}.deal{grid-template-columns:1fr}
+    .promos{grid-template-columns:1fr}.trust{grid-template-columns:1fr;gap:24px}
+    .trust .score{border-right:none;border-bottom:1px solid var(--line);padding:0 0 24px}.rev-list{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .ci-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+    .slider{padding:30px;min-height:320px}.slider h1{font-size:29px}.slider::after{font-size:140px;right:5px}
+    .foot-top{grid-template-columns:1fr}.h-actions .h-act .lbl{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <span><span class="ico">📍</span>Jasmine Block, Bahria Town, Lahore</span>
+      <span><span class="ico">🕘</span>Open today till 9:00 PM</span>
+    </div>
+    <div class="right">
+      <a href="tel:03334562770">📞 0333 4562770</a>
+      <span class="sep">|</span>
+      <a href="https://www.facebook.com/p/Sheikh-Brothers-100066682481056/">Facebook</a>
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap header-inner">
+    <a href="#" class="brand">
+      <span class="mark">🔧</span>
+      <span class="txt"><b>Sheikh Brothers</b><span>Hardware · Sanitary · Electric</span></span>
+    </a>
+    <div class="search">
+      <select><option>All Categories</option><option>Hardware Tools</option><option>Sanitary &amp; Bath</option><option>Electrical</option><option>Paints</option></select>
+      <input type="text" placeholder="Search tools, taps, pipes, wires, paints…">
+      <button>🔍</button>
+    </div>
+    <div class="h-actions">
+      <div class="h-act"><span class="ic">♡<span class="count">2</span></span><span class="lbl"><small>Saved</small><b>Wishlist</b></span></div>
+      <div class="h-act"><span class="ic">🛒<span class="count">4</span></span><span class="lbl"><small>Rs 16,250</small><b>My Cart</b></span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="cats">
+  <div class="wrap nav-inner">
+    <div class="all-cats"><span class="bars">☰</span> All Categories</div>
+    <div class="nav-menu">
+      <a href="#">Home</a>
+      <a href="#cats">Hardware</a>
+      <a href="#cats">Sanitary &amp; Bath</a>
+      <a href="#cats">Plumbing</a>
+      <a href="#cats">Electrical</a>
+      <a href="#cats">Paints</a>
+      <a href="#deals" class="hot">🔥 Offers</a>
+    </div>
+    <div class="nav-spacer">Trade enquiries? Call <span class="ph">0333 4562770</span></div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero-row">
+    <aside class="vcats">
+      <div class="vc"><span class="e">🔧</span> Hardware Tools <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🚿</span> Sanitary &amp; Bath <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🚰</span> Taps &amp; Faucets <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🪈</span> Pipes &amp; Fittings <span class="ar">›</span></div>
+      <div class="vc"><span class="e">⚡</span> Electrical Items <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🔌</span> Switches &amp; Wires <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🎨</span> Paints &amp; Adhesives <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🧱</span> Building Materials <span class="ar">›</span></div>
+      <div class="vc"><span class="e">🛁</span> Bath Accessories <span class="ar">›</span></div>
+    </aside>
+    <div class="slider">
+      <div>
+        <span class="s-tag">EVERYTHING UNDER ONE ROOF</span>
+        <h1>Hardware, Sanitary<br>&amp; Electric.</h1>
+        <p>From tools and pipes to bath fittings, wiring and paints — genuine brands at trade-friendly prices in Bahria Town, Lahore.</p>
+        <div class="s-price"><small>Bulk &amp; contractor rates available</small></div>
+        <a href="#cats" class="btn-shop">Browse Catalogue →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="services">
+    <div class="svc"><span class="si">🚚</span><div><b>Site Delivery</b><span>Across Lahore for bulk orders</span></div></div>
+    <div class="svc"><span class="si">🏷️</span><div><b>Trade Prices</b><span>Special rates for contractors</span></div></div>
+    <div class="svc"><span class="si">✅</span><div><b>Genuine Brands</b><span>Sonex, Master, Diamond &amp; more</span></div></div>
+    <div class="svc"><span class="si">🎧</span><div><b>Expert Help</b><span>Call 0333 4562770</span></div></div>
+  </div>
+</div>
+
+<section class="sec" id="cats">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Shop by Category</h2></div>
+    <div class="ci-grid">
+      <div class="ci reveal"><span class="e">🔧</span><b>Hardware</b><span>300+ items</span></div>
+      <div class="ci reveal"><span class="e">🚿</span><b>Sanitary</b><span>180+ items</span></div>
+      <div class="ci reveal"><span class="e">🪈</span><b>Plumbing</b><span>220+ items</span></div>
+      <div class="ci reveal"><span class="e">⚡</span><b>Electrical</b><span>250+ items</span></div>
+      <div class="ci reveal"><span class="e">🎨</span><b>Paints</b><span>90+ items</span></div>
+      <div class="ci reveal"><span class="e">🧱</span><b>Building</b><span>120+ items</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title reveal">
+      <h2>Featured Products</h2>
+      <div class="tabs"><button class="on">Featured</button><button>New Arrivals</button><button>Best Sellers</button></div>
+    </div>
+    <div class="prod-grid">
+      <div class="card reveal"><span class="badge">−15%</span><span class="wish">♡</span><div class="ph">🚿</div><div class="info"><span class="cat">Sanitary</span><h3>Sonex Wash Basin Set (White)</h3><div class="stars">★★★★★ <span>(24)</span></div><div class="price"><b>Rs 8,900</b><s>Rs 10,500</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge new">NEW</span><span class="wish">♡</span><div class="ph">🚰</div><div class="info"><span class="cat">Faucets</span><h3>Master Pillar Cock Chrome Tap</h3><div class="stars">★★★★☆ <span>(18)</span></div><div class="price"><b>Rs 2,450</b><s>Rs 2,900</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge">−20%</span><span class="wish">♡</span><div class="ph">🔧</div><div class="info"><span class="cat">Tools</span><h3>Bosch 13mm Impact Drill</h3><div class="stars">★★★★★ <span>(37)</span></div><div class="price"><b>Rs 12,800</b><s>Rs 16,000</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge">−10%</span><span class="wish">♡</span><div class="ph">🪈</div><div class="info"><span class="cat">Plumbing</span><h3>PVC Pipe 4" — 10 ft (Pack)</h3><div class="stars">★★★★☆ <span>(21)</span></div><div class="price"><b>Rs 3,200</b><s>Rs 3,560</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge new">NEW</span><span class="wish">♡</span><div class="ph">🔌</div><div class="info"><span class="cat">Electrical</span><h3>Pak 3-Gang Switch Board</h3><div class="stars">★★★★★ <span>(42)</span></div><div class="price"><b>Rs 890</b><s>Rs 1,100</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge">−12%</span><span class="wish">♡</span><div class="ph">🎨</div><div class="info"><span class="cat">Paints</span><h3>Happilac Weather Shield 1 Gal</h3><div class="stars">★★★★☆ <span>(15)</span></div><div class="price"><b>Rs 6,400</b><s>Rs 7,300</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge">−18%</span><span class="wish">♡</span><div class="ph">💡</div><div class="info"><span class="cat">Electrical</span><h3>Copper Wire 3/29 — 90m Coil</h3><div class="stars">★★★★★ <span>(33)</span></div><div class="price"><b>Rs 9,750</b><s>Rs 11,900</s></div><button class="addcart">Add to Cart</button></div></div>
+      <div class="card reveal"><span class="badge">−8%</span><span class="wish">♡</span><div class="ph">🛁</div><div class="info"><span class="cat">Bath</span><h3>Shower Set with Hand Spray</h3><div class="stars">★★★★☆ <span>(19)</span></div><div class="price"><b>Rs 4,300</b><s>Rs 4,700</s></div><button class="addcart">Add to Cart</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="deals" style="padding-top:0">
+  <div class="wrap">
+    <div class="deal reveal">
+      <div class="d-left">
+        <span class="dt">⚡ DEAL OF THE DAY</span>
+        <h2>Sonex Complete<br>Bathroom Set</h2>
+        <p>Basin, commode, taps &amp; fittings — full set at one special price. This week only, with site delivery in Lahore.</p>
+        <div class="countdown">
+          <div class="cd"><b id="d-h">11</b><span>Hours</span></div>
+          <div class="cd"><b id="d-m">24</b><span>Mins</span></div>
+          <div class="cd"><b id="d-s">08</b><span>Secs</span></div>
+        </div>
+        <a href="#" class="btn-shop">Grab This Deal →</a>
+      </div>
+      <div class="d-card">
+        <div class="ph">🚽</div>
+        <h3>Sonex Bathroom Suite</h3>
+        <div class="stars">★★★★★ <span style="color:#7a7f87">(28 reviews)</span></div>
+        <div class="price"><b>Rs 38,500</b><s>Rs 47,000</s></div>
+        <div class="bar"><i></i></div>
+        <small>Sold: 22 &nbsp;·&nbsp; Available: 8</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="promos">
+      <div class="promo reveal"><span class="e">🔧</span><small>POWER &amp; HAND TOOLS</small><h3>Bosch &amp; Total<br>Tools in Stock</h3><a href="#">Shop Tools →</a></div>
+      <div class="promo reveal"><span class="e">⚡</span><small>ELECTRICAL</small><h3>Wires, Switches<br>&amp; Lighting</h3><a href="#">Explore →</a></div>
+      <div class="promo reveal"><span class="e">🎨</span><small>PAINTS</small><h3>Interior &amp; Exterior<br>Up to 20% Off</h3><a href="#">View Deals →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>What Our Customers Say</h2></div>
+    <div class="trust reveal">
+      <div class="score">
+        <b>5.0</b>
+        <div class="st">★★★★★</div>
+        <span>Rated on Google</span>
+        <div class="gg">🟦 Verified on Google</div>
+      </div>
+      <div class="rev-list">
+        <div class="rev"><div class="top"><span class="av">U</span><div><b>Usman A.</b><span class="st">★★★★★</span></div></div><p>"Found everything for my bathroom renovation in one place. Genuine sanitary brands and fair prices."</p></div>
+        <div class="rev"><div class="top"><span class="av">K</span><div><b>Kashif H.</b><span class="st">★★★★★</span></div></div><p>"Reliable shop for contractors. They keep proper stock of pipes, fittings and electrical items."</p></div>
+        <div class="rev"><div class="top"><span class="av">R</span><div><b>Rana T.</b><span class="st">★★★★★</span></div></div><p>"Got my house wiring material from here. Quality copper wire and helpful guidance on sizes."</p></div>
+        <div class="rev"><div class="top"><span class="av">N</span><div><b>Nadia S.</b><span class="st">★★★★★</span></div></div><p>"Convenient location in Bahria Town. Good range of paints and hardware. Recommended."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="brand-strip reveal">
+      <span>Sonex</span><span>Master</span><span>Diamond</span><span>Bosch</span><span>Happilac</span><span>Porta</span><span>Pak</span><span>Sweet Home</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="news reveal">
+      <div><h3>Get the latest offers</h3><p>Subscribe for trade deals &amp; new stock alerts from Sheikh Brothers.</p></div>
+      <div class="form"><input type="email" placeholder="Enter your email address"><button>Subscribe</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a href="#" class="brand"><span class="mark">🔧</span><span class="txt"><b>Sheikh Brothers</b><span style="color:#8b9099">Hardware · Sanitary · Electric</span></span></a>
+      <p>Your one-stop shop in Bahria Town, Lahore for hardware tools, sanitary ware, plumbing, electrical items, paints and building materials.</p>
+      <div class="foot-contact">
+        <div><span class="ic">📍</span>193-B, Jasmine Block, Sector C, Bahria Town, Lahore 54000</div>
+        <div><span class="ic">📞</span>0333 4562770</div>
+        <div><span class="ic">🕘</span>Open daily till 9:00 PM</div>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Shop</h5>
+      <a href="#">Hardware Tools</a><a href="#">Sanitary &amp; Bath</a><a href="#">Plumbing &amp; Pipes</a><a href="#">Electrical Items</a><a href="#">Paints &amp; Adhesives</a>
+    </div>
+    <div class="foot-col">
+      <h5>Customer Care</h5>
+      <a href="#">Track Your Order</a><a href="#">Bulk &amp; Trade Orders</a><a href="#">Delivery Info</a><a href="#">Returns Policy</a><a href="#">Contact Us</a>
+    </div>
+    <div class="foot-col">
+      <h5>Stay Connected</h5>
+      <a href="https://www.facebook.com/p/Sheikh-Brothers-100066682481056/">Facebook · 180+ followers</a>
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp Us</a>
+      <div class="pay"><span>Visa</span><span>Master</span><span>EasyPaisa</span><span>JazzCash</span><span>COD</span></div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2026 Sheikh Brothers Hardware, Sanitary &amp; Electric, Lahore. All rights reserved.</p>
+    <p class="made">Designed &amp; built by <b>Zahra Web Studio</b></p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*0.05)+'s';io.observe(el);});
+  let h=11,m=24,s=8;
+  setInterval(()=>{ s--; if(s<0){s=59;m--;} if(m<0){m=59;h--;} if(h<0){h=23;}
+    document.getElementById('d-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('d-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('d-s').textContent=String(s).padStart(2,'0');
+  },1000);
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  }));
+</script>
+</body>
+</html>
